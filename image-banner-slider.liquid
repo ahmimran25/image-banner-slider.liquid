@@ -1,0 +1,1596 @@
+{% comment %} {{ 'section-image-banner.css' | asset_url | stylesheet_tag }} {% endcomment %}
+
+<style>
+.banner-slider {
+  position: relative;
+  overflow: hidden;
+  min-height: 50rem;
+}
+
+@media screen and (min-width: 750px) {
+  .banner-slider {
+    min-height: 72rem;
+  }
+}
+
+.banner-slider__track {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+  height: 100%;
+}
+
+.banner {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  min-height: 100%;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+@media screen and (min-width: 750px) {
+  .banner {
+    flex-direction: row;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .banner--stacked {
+    height: auto;
+  }
+
+  .banner--stacked .banner__media {
+    flex-direction: column;
+  }
+}
+
+.banner__media {
+  height: 100%;
+  left: 0;
+  top: 0;
+  width: 100%;
+  position: relative;
+}
+
+.banner__media-half {
+  width: 50%;
+}
+
+.banner__media-half + .banner__media-half {
+  right: 0;
+  left: auto;
+}
+
+@media screen and (max-width: 749px) {
+  .banner--stacked .banner__media-half {
+    width: 100%;
+  }
+
+  .banner--stacked .banner__media-half + .banner__media-half {
+    order: 1;
+  }
+
+  .banner:not(.banner--adapt):not(.banner--stacked) > .banner__media {
+    height: 39rem;
+  }
+}
+
+@media screen and (min-width: 750px) {
+  .banner__media {
+    position: absolute;
+    height: 100%;
+  }
+}
+
+.banner--adapt {
+  height: auto;
+}
+
+@media screen and (max-width: 749px) {
+  .banner--stacked:not(.banner--adapt) .banner__media {
+    height: 39rem;
+  }
+
+  .banner::before {
+    display: none !important;
+  }
+
+  .banner--stacked .banner__media-image-half {
+    width: 100%;
+  }
+}
+
+.banner__media .placeholder-svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 100%;
+}
+
+.banner__content {
+  padding: 0;
+  display: flex;
+  position: relative;
+  width: 100%;
+  justify-content: center;
+}
+
+@media screen and (min-width: 750px) {
+  .banner__content {
+    padding-bottom: 5rem;
+    padding-top: 5rem;
+  }
+}
+
+.banner__box {
+  border: 0;
+  padding: 4rem 3.5rem;
+  position: relative;
+  height: fit-content;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  background: rgba({{ section.settings.box_bg_color.red }}, {{ section.settings.box_bg_color.green }}, {{ section.settings.box_bg_color.blue }}, {{ section.settings.box_opacity | default: 80 | divided_by: 100.0 }});
+  border-radius: {{ section.settings.box_border_radius | default: 8 }}px;
+  {% if section.settings.enable_blur %}
+  backdrop-filter: blur({{ section.settings.blur_amount | default: 10 }}px);
+  -webkit-backdrop-filter: blur({{ section.settings.blur_amount | default: 10 }}px);
+  {% endif %}
+}
+
+.banner__box > * + .banner__buttons {
+  margin: 0 auto;
+  margin-top: 2.3rem;
+  transform: translateX(1rem);
+}
+
+.banner__box > * + .banner__buttons--multiple {
+  display: flex;
+  max-width: 45rem;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+}
+
+@media screen and (min-width: 750px) {
+  .banner__box > * + .banner__buttons {
+    margin-top: 2rem;
+  }
+}
+
+.banner__content .button + .button {
+  margin-top: 1.5rem;
+}
+
+.banner__content .button {
+  height: auto;
+  margin-right: 2rem;
+}
+
+.banner__box > * + .banner__text {
+  margin-top: 1.5rem;
+}
+
+@media screen and (min-width: 750px) {
+  .banner__box > * + .banner__text {
+    margin-top: 2rem;
+  }
+}
+
+.banner__box > * + * {
+  margin-top: 1rem;
+}
+
+.banner__box > *:first-child {
+  margin-top: 0;
+}
+
+@media screen and (max-width: 749px) {
+  .banner__content .button {
+    flex-grow: 1;
+  }
+
+  .banner--stacked .banner__box {
+    width: 100%;
+  }
+  
+  .banner__buttons .button {
+    font-size: calc({{ section.settings.button_text_size | default: 1.4 }}rem * 0.9);
+  }
+}
+
+@media screen and (min-width: 750px) {
+  .banner__box {
+    padding: 4rem;
+    width: 54.8rem;
+  }
+
+  .banner__box > .banner__buttons:only-child .button {
+    margin-top: 0;
+  }
+}
+
+.banner__heading > *,
+.banner__text > * {
+  word-wrap: break-word;
+}
+
+.banner__heading {
+  margin-bottom: 0;
+  font-size: {{ section.settings.title_size | default: 4.8 }}rem;
+  color: {{ section.settings.title_color | default: '#000000' }};
+}
+
+@media screen and (min-width: 750px) and (max-width: 1199px) {
+  .banner__heading {
+    font-size: {{ section.settings.title_size_tablet | default: 3.6 }}rem;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .banner__heading {
+    font-size: {{ section.settings.title_size_mobile | default: 2.8 }}rem;
+  }
+}
+
+.banner__text {
+  font-size: {{ section.settings.description_size | default: 1.6 }}rem;
+  color: {{ section.settings.description_color | default: '#666666' }};
+}
+
+@media screen and (min-width: 750px) and (max-width: 1199px) {
+  .banner__text {
+    font-size: {{ section.settings.description_size_tablet | default: 1.4 }}rem;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .banner__text {
+    font-size: {{ section.settings.description_size_mobile | default: 1.2 }}rem;
+  }
+}
+
+.banner__buttons .button {
+  font-size: {{ section.settings.button_text_size | default: 1.4 }}rem;
+  background-color: {{ section.settings.button_bg_color | default: '#000000' }};
+  color: {{ section.settings.button_text_color | default: '#ffffff' }};
+  border-radius: {{ section.settings.button_border_radius | default: 4 }}px;
+}
+
+.banner__buttons .button--secondary {
+  background-color: transparent;
+  border: 2px solid {{ section.settings.button_bg_color | default: '#000000' }};
+  color: {{ section.settings.button_bg_color | default: '#000000' }};
+}
+
+/* Slider Navigation */
+.banner-slider__nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.8);
+  border: none;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  transition: all 0.3s ease;
+  opacity: 1;
+  visibility: visible;
+}
+
+.banner-slider__nav:hover {
+  background: rgba(255, 255, 255, 0.9);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.banner-slider__nav--hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.banner-slider__nav--prev {
+  left: 2rem;
+}
+
+.banner-slider__nav--next {
+  right: 2rem;
+}
+
+.banner-slider__nav svg {
+  width: 2rem;
+  height: 2rem;
+  fill: #000;
+  transition: transform 0.2s ease;
+}
+
+.banner-slider__nav:hover svg {
+  transform: scale(1.1);
+}
+
+/* Content - with animations */
+.banner__heading,
+.banner__text,
+.banner__buttons {
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.banner.slide-active .banner__heading,
+.banner.slide-active .banner__text,
+.banner.slide-active .banner__buttons {
+  opacity: 1;
+  transform: translateX(0) translateY(0);
+}
+
+/* Animation options */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes zoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes rotateIn {
+  from {
+    opacity: 0;
+    transform: rotate(-200deg);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0);
+  }
+}
+
+@keyframes flipInX {
+  from {
+    opacity: 0;
+    transform: perspective(400px) rotateX(90deg);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(400px) rotateX(0deg);
+  }
+}
+
+/* Slide transition */
+.banner-slider__track {
+  transition: transform 0.5s ease-in-out;
+}
+
+.banner {
+  position: relative;
+}
+
+/* Slider Dots */
+.banner-slider__dots {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 1rem;
+  z-index: 10;
+}
+
+.banner-slider__dot {
+  width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.banner-slider__dot.active {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+@media screen and (max-width: 749px) {
+  .banner-slider__nav {
+    width: 3rem;
+    height: 3rem;
+  }
+  
+  .banner-slider__nav--prev {
+    left: 1rem;
+  }
+  
+  .banner-slider__nav--next {
+    right: 1rem;
+  }
+  
+  .banner-slider__nav svg {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+  
+  .banner-slider__dots {
+    bottom: 1rem;
+  }
+  
+  .banner-slider__dot {
+    width: 1rem;
+    height: 1rem;
+  }
+}
+.banner {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  min-height: initial;
+}
+
+
+@media screen and (max-width: 749px) {
+  .banner:not(.banner--stacked) {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+
+@media screen and (min-width: 750px) {
+  .banner {
+    min-height: 72rem;
+    flex-direction: row;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .banner--stacked {
+    height: auto;
+  }
+
+  .banner--stacked .banner__media {
+    flex-direction: column;
+  }
+}
+
+.banner__media {
+  height: 100%;
+  left: 0;
+  top: 0;
+  width: 100%;
+  position: relative;
+}
+
+.banner__media-half {
+  width: 50%;
+}
+
+.banner__media-half + .banner__media-half {
+  right: 0;
+  left: auto;
+}
+
+@media screen and (max-width: 749px) {
+  .banner--stacked .banner__media-half {
+    width: 100%;
+  }
+
+  .banner--stacked .banner__media-half + .banner__media-half {
+    order: 1;
+  }
+
+  .banner:not(.banner--adapt):not(.banner--stacked) > .banner__media {
+    height: 39rem;
+  }
+}
+
+@media screen and (min-width: 750px) {
+  .banner__media {
+    position: absolute;
+    height: 100%;
+  }
+}
+
+.banner--adapt {
+  height: auto;
+}
+
+@media screen and (max-width: 749px) {
+  .banner--stacked:not(.banner--adapt) .banner__media {
+    height: 39rem;
+  }
+
+  .banner::before {
+    display: none !important;
+  }
+
+  .banner--stacked .banner__media-image-half {
+    width: 100%;
+  }
+}
+
+.banner__media .placeholder-svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 100%;
+}
+
+.banner__content {
+  padding: 0;
+  display: flex;
+  position: relative;
+  width: 100%;
+  justify-content: center;
+}
+
+@media screen and (min-width: 750px) {
+  .banner__content {
+    padding-bottom: 5rem;
+    padding-top: 5rem;
+  }
+}
+
+.banner__box {
+  border: 0;
+  padding: 4rem 3.5rem;
+  position: relative;
+  height: fit-content;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+}
+
+.banner__box > * + .banner__buttons {
+  margin: 0 auto;
+  margin-top: 2.3rem;
+  transform: translateX(1rem);
+}
+
+.banner__box > * + .banner__buttons--multiple {
+  display: flex;
+  max-width: 45rem;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+}
+
+@media screen and (min-width: 750px) {
+  .banner__box > * + .banner__buttons {
+    margin-top: 2rem;
+  }
+}
+
+.banner__content .button + .button {
+  margin-top: 1.5rem;
+}
+
+.banner__content .button {
+  height: auto;
+  margin-right: 2rem;
+}
+
+.banner__box > * + .banner__text {
+  margin-top: 1.5rem;
+}
+
+@media screen and (min-width: 750px) {
+  .banner__box > * + .banner__text {
+    margin-top: 2rem;
+  }
+}
+
+.banner__box > * + * {
+  margin-top: 1rem;
+}
+
+.banner__box > *:first-child {
+  margin-top: 0;
+}
+
+@media screen and (max-width: 749px) {
+  .banner__content .button {
+    flex-grow: 1;
+  }
+
+  .banner--stacked .banner__box {
+    width: 100%;
+  }
+}
+
+@media screen and (min-width: 750px) {
+  .banner__box {
+    padding: 4rem;
+    width: 54.8rem;
+  }
+
+  .banner__box > .banner__buttons:only-child .button {
+    margin-top: 0;
+  }
+}
+
+.banner__heading > *,
+.banner__text > * {
+  word-wrap: break-word;
+}
+
+.banner__heading {
+  margin-bottom: 0;
+}
+
+</style>
+
+{%- if section.settings.adapt_height_first_image and section.settings.image != blank -%}
+  {%- style -%}
+    #Banner-{{ section.id }}::before, #Banner-{{ section.id }} .banner__media::before {
+      padding-bottom: {{ 1 | divided_by: section.settings.image.aspect_ratio | times: 100 }}%;
+      content: '';
+      display: block;
+    }
+  {%- endstyle -%}
+{%- endif -%}
+
+<div id="Banner-{{ section.id }}" class="banner-slider">
+  <div class="banner-slider__track" data-slider-track>
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'slide' -%}
+        <div class="banner{% if block.settings.adapt_height and block.settings.image != blank %} banner--adapt{% endif %}" data-slide="{{ forloop.index0 }}">
+          {%- if block.settings.image != blank -%}
+            <div class="banner__media media">
+              <img srcset="{%- if block.settings.image.width >= 375 -%}{{ block.settings.image | img_url: '375x' }} 375w,{%- endif -%}
+                {%- if block.settings.image.width >= 750 -%}{{ block.settings.image | img_url: '750x' }} 750w,{%- endif -%}
+                {%- if block.settings.image.width >= 1100 -%}{{ block.settings.image | img_url: '1100x' }} 1100w,{%- endif -%}
+                {%- if block.settings.image.width >= 1500 -%}{{ block.settings.image | img_url: '1500x' }} 1500w,{%- endif -%}
+                {%- if block.settings.image.width >= 1780 -%}{{ block.settings.image | img_url: '1780x' }} 1780w,{%- endif -%}
+                {%- if block.settings.image.width >= 2000 -%}{{ block.settings.image | img_url: '2000x' }} 2000w,{%- endif -%}
+                {%- if block.settings.image.width >= 2800 -%}{{ block.settings.image | img_url: '2800x' }} 2800w{%- endif -%}"
+                sizes="100vw"
+                src="{{ block.settings.image | img_url: '750x' }}"
+                loading="{%- if forloop.first -%}eager{%- else -%}lazy{%- endif -%}"
+                alt="{{ block.settings.image.alt | escape }}"
+                width="{{ block.settings.image.width }}"
+                height="{{ block.settings.image.width | divided_by: block.settings.image.aspect_ratio }}"
+              >
+            </div>
+          {%- else -%}
+            <div class="banner__media media placeholder">
+              {{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder-svg' }}
+            </div>
+          {%- endif -%}
+          
+          <div class="banner__content page-width" style="align-items: {{ block.settings.desktop_text_box_position | default: 'center' }};">
+            <div class="banner__box color-{{ block.settings.color_scheme | default: 'background-1' }}">
+              {%- if block.settings.heading != blank -%}
+                <h2 class="banner__heading h1">
+                  <span>{{ block.settings.heading | escape }}</span>
+                </h2>
+              {%- endif -%}
+              {%- if block.settings.text != blank -%}
+                <div class="banner__text">
+                  <span>{{ block.settings.text | escape }}</span>
+                </div>
+              {%- endif -%}
+              {%- if block.settings.button_label_1 != blank or block.settings.button_label_2 != blank -%}
+                <div class="banner__buttons{% if block.settings.button_label_1 != blank and block.settings.button_link_1 != blank and block.settings.button_label_2 != blank and block.settings.button_link_2 != blank %} banner__buttons--multiple{% endif %}">
+                  {%- if block.settings.button_label_1 != blank -%}
+                    <a href="{{ block.settings.button_link_1 }}" class="button{% if block.settings.button_style_secondary_1 %} button--secondary{% else %} button--primary{% endif %}"{% if block.settings.button_link_1 == blank %} aria-disabled="true"{% endif %}>{{ block.settings.button_label_1 | escape }}</a>
+                  {%- endif -%}
+                  {%- if block.settings.button_label_2 != blank -%}
+                    <a href="{{ block.settings.button_link_2 }}" class="button{% if block.settings.button_style_secondary_2 %} button--secondary{% else %} button--primary{% endif %}"{% if block.settings.button_link_2 == blank %} aria-disabled="true"{% endif %}>{{ block.settings.button_label_2 | escape }}</a>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+  
+  {%- assign slide_count = 0 -%}
+  {%- for block in section.blocks -%}
+    {%- if block.type == 'slide' -%}
+      {%- assign slide_count = slide_count | plus: 1 -%}
+    {%- endif -%}
+  {%- endfor -%}
+  
+  {%- if slide_count > 1 -%}
+    <!-- Navigation Arrows -->
+    {%- unless section.settings.hide_arrows -%}
+      <button class="banner-slider__nav banner-slider__nav--prev" data-slider-prev aria-label="Previous slide">
+        <svg viewBox="0 0 24 24">
+          <path d="M15 18l-6-6 6-6"></path>
+        </svg>
+      </button>
+      <button class="banner-slider__nav banner-slider__nav--next" data-slider-next aria-label="Next slide">
+        <svg viewBox="0 0 24 24">
+          <path d="M9 18l6-6-6-6"></path>
+        </svg>
+      </button>
+    {%- endunless -%}
+    
+    <!-- Dots Navigation -->
+    <div class="banner-slider__dots">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'slide' -%}
+          <button class="banner-slider__dot{% if forloop.first %} active{% endif %}" 
+                  data-slider-dot="{{ forloop.index0 }}" 
+                  aria-label="Go to slide {{ forloop.index }}">
+          </button>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const slider = document.querySelector('#Banner-{{ section.id }}');
+  if (!slider) return;
+  
+  const track = slider.querySelector('[data-slider-track]');
+  const slides = slider.querySelectorAll('[data-slide]');
+  const prevBtn = slider.querySelector('[data-slider-prev]');
+  const nextBtn = slider.querySelector('[data-slider-next]');
+  const dots = slider.querySelectorAll('[data-slider-dot]');
+  
+  let currentSlide = 0;
+  const totalSlides = slides.length;
+  let actualSlideIndex = 0; // Track the real slide index for dots
+  let isAnimating = false;
+  
+  if (totalSlides <= 1) return;
+  
+  // Animation settings
+  const animationType = '{{ section.settings.animation_type | default: "fadeInUp" }}';
+  const animationDuration = {{ section.settings.animation_duration | default: 800 }};
+  const staggerDelay = {{ section.settings.stagger_delay | default: 150 }};
+  
+  // Create infinite loop by cloning first and last slides
+  function setupInfiniteLoop() {
+    // Clone the first slide and append it to the end
+    const firstSlideClone = slides[0].cloneNode(true);
+    firstSlideClone.classList.add('slide-clone');
+    firstSlideClone.removeAttribute('data-slide');
+    track.appendChild(firstSlideClone);
+    
+    // Clone the last slide and prepend it to the beginning
+    const lastSlideClone = slides[totalSlides - 1].cloneNode(true);
+    lastSlideClone.classList.add('slide-clone');
+    lastSlideClone.removeAttribute('data-slide');
+    track.insertBefore(lastSlideClone, track.firstChild);
+    
+    // Adjust starting position to account for the prepended clone
+    currentSlide = 1; // Start at the first real slide
+    actualSlideIndex = 0;
+    track.style.transform = `translateX(-${currentSlide * 100}%)`;
+    
+    // Update the slides NodeList to include clones
+    window.allSlides = track.querySelectorAll('.banner');
+    
+    // Set up cloned slides to show content immediately
+    [firstSlideClone, lastSlideClone].forEach(clonedSlide => {
+      const heading = clonedSlide.querySelector('.banner__heading');
+      const text = clonedSlide.querySelector('.banner__text');
+      const buttons = clonedSlide.querySelector('.banner__buttons');
+      
+      [heading, text, buttons].forEach(element => {
+        if (element) {
+          element.style.opacity = '1';
+          element.style.transform = 'none';
+          element.style.animation = 'none';
+        }
+      });
+      
+      clonedSlide.classList.add('slide-active');
+    });
+  }
+  
+  setupInfiniteLoop();
+  
+  // Function to animate slide content
+  function animateSlideContent(slide, animate = true) {
+    if (!slide) return;
+    
+    const heading = slide.querySelector('.banner__heading');
+    const text = slide.querySelector('.banner__text');
+    const buttons = slide.querySelector('.banner__buttons');
+    
+    if (animate) {
+      // First reset the elements to initial state
+      [heading, text, buttons].forEach(element => {
+        if (element) {
+          element.style.animation = 'none';
+          element.style.opacity = '0';
+          element.style.transform = 'translateY(30px)';
+          element.style.animationDelay = '0ms';
+          // Force reflow to ensure reset is applied
+          element.offsetHeight;
+        }
+      });
+      
+      slide.classList.add('slide-active');
+      
+      // Apply animations with stagger after a brief delay to ensure reset is complete
+      setTimeout(() => {
+        if (heading) {
+          heading.style.animation = `${animationType} ${animationDuration}ms ease-out forwards`;
+          heading.style.animationDelay = '0ms';
+        }
+      }, 100);
+      
+      setTimeout(() => {
+        if (text) {
+          text.style.animation = `${animationType} ${animationDuration}ms ease-out forwards`;
+          text.style.animationDelay = `${staggerDelay}ms`;
+        }
+      }, 100);
+      
+      setTimeout(() => {
+        if (buttons) {
+          buttons.style.animation = `${animationType} ${animationDuration}ms ease-out forwards`;
+          buttons.style.animationDelay = `${staggerDelay * 2}ms`;
+        }
+      }, 100);
+      
+    } else {
+      slide.classList.remove('slide-active');
+      [heading, text, buttons].forEach(element => {
+        if (element) {
+          element.style.animation = 'none';
+          element.style.opacity = '0';
+          element.style.transform = 'translateY(30px)';
+          element.style.animationDelay = '0ms';
+        }
+      });
+    }
+  }
+  
+  // Reset all slide animations
+  function resetAllSlideAnimations() {
+    window.allSlides.forEach(slide => {
+      if (slide.classList.contains('slide-clone')) return;
+      
+      const heading = slide.querySelector('.banner__heading');
+      const text = slide.querySelector('.banner__text');
+      const buttons = slide.querySelector('.banner__buttons');
+      
+      slide.classList.remove('slide-active');
+      [heading, text, buttons].forEach(element => {
+        if (element) {
+          element.style.animation = 'none';
+          element.style.opacity = '0';
+          element.style.transform = 'translateY(30px)';
+          element.style.animationDelay = '0ms';
+          // Force reflow to ensure styles are applied
+          element.offsetHeight;
+        }
+      });
+    });
+  }
+  
+  resetAllSlideAnimations();
+  
+  function updateSlider(skipTransition = false) {
+    if (isAnimating && !skipTransition) return;
+    
+    if (!skipTransition) {
+      isAnimating = true;
+      // Reset all slide animations before changing slides
+      resetAllSlideAnimations();
+    }
+    
+    // Update slider position
+    const translateX = -currentSlide * 100;
+    
+    if (skipTransition) {
+      track.style.transition = 'none';
+      track.style.transform = `translateX(${translateX}%)`;
+      // Force reflow to apply the transform immediately
+      track.offsetHeight;
+      // Re-enable transitions
+      track.style.transition = 'transform 0.5s ease-in-out';
+    } else {
+      track.style.transform = `translateX(${translateX}%)`;
+    }
+    
+    // Update dots based on actual slide index
+    dots.forEach((dot, index) => {
+      dot.classList.toggle('active', index === actualSlideIndex);
+    });
+    
+    if (!skipTransition) {
+      // Animate content after slide transition
+      setTimeout(() => {
+        const newSlideElement = window.allSlides[currentSlide];
+        if (newSlideElement && !newSlideElement.classList.contains('slide-clone')) {
+          animateSlideContent(newSlideElement, true);
+        }
+        
+        setTimeout(() => {
+          isAnimating = false;
+        }, animationDuration + (staggerDelay * 2) + 200);
+      }, 300); // Increased delay to ensure slide transition is complete
+    } else {
+      // For seamless transitions, just mark as not animating
+      isAnimating = false;
+    }
+  }
+  
+  function nextSlide() {
+    if (isAnimating) return;
+    
+    currentSlide++;
+    actualSlideIndex = (actualSlideIndex + 1) % totalSlides;
+    
+    updateSlider();
+    
+    // If we're past the last real slide, reset to the beginning without transition
+    if (currentSlide > totalSlides) {
+      setTimeout(() => {
+        currentSlide = 1; // Reset to first real slide position
+        updateSlider(true); // Skip transition for seamless loop
+        
+        // Animate first slide after seamless transition
+        setTimeout(() => {
+          const firstSlideElement = window.allSlides[1];
+          if (firstSlideElement) {
+            animateSlideContent(firstSlideElement, true);
+          }
+        }, 100);
+      }, 500); // Wait for transition to complete
+    }
+  }
+  
+  function prevSlide() {
+    if (isAnimating) return;
+    
+    currentSlide--;
+    actualSlideIndex = (actualSlideIndex - 1 + totalSlides) % totalSlides;
+    
+    updateSlider();
+    
+    // If we're before the first real slide, jump to the end without transition
+    if (currentSlide < 1) {
+      setTimeout(() => {
+        currentSlide = totalSlides; // Jump to last real slide position
+        updateSlider(true); // Skip transition for seamless loop
+        
+        // Animate last slide after seamless transition
+        setTimeout(() => {
+          const lastSlideElement = window.allSlides[totalSlides];
+          if (lastSlideElement) {
+            animateSlideContent(lastSlideElement, true);
+          }
+        }, 100);
+      }, 500); // Wait for transition to complete
+    }
+  }
+  
+  function goToSlide(index) {
+    if (index === actualSlideIndex || isAnimating) return;
+    
+    currentSlide = index + 1; // +1 to account for prepended clone
+    actualSlideIndex = index;
+    updateSlider();
+  }
+  
+  // Event listeners
+  if (nextBtn) nextBtn.addEventListener('click', nextSlide);
+  if (prevBtn) prevBtn.addEventListener('click', prevSlide);
+  
+  dots.forEach((dot, index) => {
+    dot.addEventListener('click', () => goToSlide(index));
+  });
+  
+  // Auto-play functionality
+  {% if section.settings.auto_play %}
+  let autoplayInterval;
+  
+  function startAutoplay() {
+    if (autoplayInterval) clearInterval(autoplayInterval);
+    autoplayInterval = setInterval(() => {
+      if (!isAnimating) {
+        nextSlide();
+      }
+    }, {{ section.settings.auto_play_speed | default: 5000 }});
+  }
+  
+  function stopAutoplay() {
+    if (autoplayInterval) {
+      clearInterval(autoplayInterval);
+      autoplayInterval = null;
+    }
+  }
+  
+  // Start autoplay
+  startAutoplay();
+  
+  // Pause on hover
+  slider.addEventListener('mouseenter', stopAutoplay);
+  slider.addEventListener('mouseleave', startAutoplay);
+  
+  // Pause on touch/interaction
+  slider.addEventListener('touchstart', stopAutoplay);
+  slider.addEventListener('touchend', () => {
+    setTimeout(startAutoplay, 3000); // Resume after 3 seconds
+  });
+  {% endif %}
+  
+  // Enhanced Touch/swipe support
+  let startX = 0;
+  let currentX = 0;
+  let startY = 0;
+  let currentY = 0;
+  let isDragging = false;
+  let startTime = 0;
+  
+  function handleTouchStart(e) {
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+    startTime = Date.now();
+    isDragging = true;
+    
+    // Add visual feedback
+    slider.style.cursor = 'grabbing';
+  }
+  
+  function handleTouchMove(e) {
+    if (!isDragging) return;
+    
+    currentX = e.touches[0].clientX;
+    currentY = e.touches[0].clientY;
+    
+    const diffX = Math.abs(startX - currentX);
+    const diffY = Math.abs(startY - currentY);
+    
+    // If horizontal swipe is more pronounced, prevent vertical scroll
+    if (diffX > diffY) {
+      e.preventDefault();
+    }
+  }
+  
+  function handleTouchEnd() {
+    if (!isDragging) return;
+    
+    const diffX = startX - currentX;
+    const diffY = Math.abs(startY - currentY);
+    const timeDiff = Date.now() - startTime;
+    const velocity = Math.abs(diffX) / timeDiff;
+    
+    // Minimum distance and velocity for swipe detection
+    const minDistance = 30;
+    const minVelocity = 0.1;
+    
+    slider.style.cursor = '';
+    
+    // Only trigger swipe if horizontal movement is greater than vertical
+    if (Math.abs(diffX) > diffY && 
+        (Math.abs(diffX) > minDistance || velocity > minVelocity) && 
+        !isAnimating) {
+      
+      if (diffX > 0) {
+        nextSlide(); // Swipe left = next slide
+      } else {
+        prevSlide(); // Swipe right = previous slide
+      }
+    }
+    
+    isDragging = false;
+  }
+  
+  // Touch events
+  slider.addEventListener('touchstart', handleTouchStart, { passive: false });
+  slider.addEventListener('touchmove', handleTouchMove, { passive: false });
+  slider.addEventListener('touchend', handleTouchEnd);
+  
+  // Mouse events for desktop dragging
+  slider.addEventListener('mousedown', (e) => {
+    startX = e.clientX;
+    startTime = Date.now();
+    isDragging = true;
+    slider.style.cursor = 'grabbing';
+    e.preventDefault();
+  });
+  
+  document.addEventListener('mousemove', (e) => {
+    if (!isDragging) return;
+    currentX = e.clientX;
+  });
+  
+  document.addEventListener('mouseup', () => {
+    if (!isDragging) return;
+    
+    const diffX = startX - currentX;
+    const timeDiff = Date.now() - startTime;
+    const velocity = Math.abs(diffX) / timeDiff;
+    
+    slider.style.cursor = '';
+    
+    if ((Math.abs(diffX) > 50 || velocity > 0.1) && !isAnimating) {
+      if (diffX > 0) {
+        nextSlide();
+      } else {
+        prevSlide();
+      }
+    }
+    
+    isDragging = false;
+  });
+  
+  // Keyboard navigation
+  document.addEventListener('keydown', (e) => {
+    if (!slider.matches(':hover')) return;
+    
+    switch(e.key) {
+      case 'ArrowLeft':
+        e.preventDefault();
+        prevSlide();
+        break;
+      case 'ArrowRight':
+        e.preventDefault();
+        nextSlide();
+        break;
+    }
+  });
+  
+  // Initialize first slide animation
+  setTimeout(() => {
+    const firstSlideElement = window.allSlides[currentSlide];
+    if (firstSlideElement && !firstSlideElement.classList.contains('slide-clone')) {
+      animateSlideContent(firstSlideElement, true);
+    }
+  }, 200);
+  
+});
+</script>
+
+{% schema %}
+{
+  "name": "Image Banner Slider",
+  "tag": "section",
+  "class": "spaced-section spaced-section--full-width",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "auto_play",
+      "default": false,
+      "label": "Auto-play slides"
+    },
+    {
+      "type": "range",
+      "id": "auto_play_speed",
+      "min": 3000,
+      "max": 9000,
+      "step": 1000,
+      "default": 5000,
+      "unit": "ms",
+      "label": "Auto-play speed"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_arrows",
+      "default": false,
+      "label": "Hide navigation arrows"
+    },
+    {
+      "type": "header",
+      "content": "Content Box Styling"
+    },
+    {
+      "type": "color",
+      "id": "box_bg_color",
+      "default": "#ffffff",
+      "label": "Box background color"
+    },
+    {
+      "type": "range",
+      "id": "box_opacity",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 80,
+      "unit": "%",
+      "label": "Box background opacity"
+    },
+    {
+      "type": "range",
+      "id": "box_border_radius",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "default": 8,
+      "unit": "px",
+      "label": "Box border radius"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_blur",
+      "default": false,
+      "label": "Enable background blur effect"
+    },
+    {
+      "type": "range",
+      "id": "blur_amount",
+      "min": 0,
+      "max": 25,
+      "step": 1,
+      "default": 10,
+      "unit": "px",
+      "label": "Blur intensity",
+      "info": "Only works when blur effect is enabled"
+    },
+    {
+      "type": "header",
+      "content": "Content Animations"
+    },
+    {
+      "type": "select",
+      "id": "animation_type",
+      "default": "fadeInUp",
+      "label": "Animation type",
+      "options": [
+        {
+          "value": "fadeInUp",
+          "label": "Fade In Up"
+        },
+        {
+          "value": "fadeInDown",
+          "label": "Fade In Down"
+        },
+        {
+          "value": "slideInLeft",
+          "label": "Slide In Left"
+        },
+        {
+          "value": "slideInRight",
+          "label": "Slide In Right"
+        },
+        {
+          "value": "zoomIn",
+          "label": "Zoom In"
+        },
+        {
+          "value": "bounceIn",
+          "label": "Bounce In"
+        },
+        {
+          "value": "rotateIn",
+          "label": "Rotate In"
+        },
+        {
+          "value": "flipInX",
+          "label": "Flip In X"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "animation_duration",
+      "min": 300,
+      "max": 1500,
+      "step": 50,
+      "default": 800,
+      "unit": "ms",
+      "label": "Animation duration"
+    },
+    {
+      "type": "range",
+      "id": "stagger_delay",
+      "min": 0,
+      "max": 500,
+      "step": 25,
+      "default": 150,
+      "unit": "ms",
+      "label": "Stagger delay",
+      "info": "Delay between title, description, and button animations"
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "min": 2.0,
+      "max": 8.0,
+      "step": 0.2,
+      "default": 4.8,
+      "unit": "rem",
+      "label": "Title font size - Desktop"
+    },
+    {
+      "type": "range",
+      "id": "title_size_tablet",
+      "min": 1.8,
+      "max": 6.0,
+      "step": 0.2,
+      "default": 3.6,
+      "unit": "rem",
+      "label": "Title font size - Tablet"
+    },
+    {
+      "type": "range",
+      "id": "title_size_mobile",
+      "min": 1.6,
+      "max": 5.0,
+      "step": 0.2,
+      "default": 2.8,
+      "unit": "rem",
+      "label": "Title font size - Mobile"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "default": "#000000",
+      "label": "Title color"
+    },
+    {
+      "type": "range",
+      "id": "description_size",
+      "min": 1.0,
+      "max": 3.0,
+      "step": 0.1,
+      "default": 1.6,
+      "unit": "rem",
+      "label": "Description font size - Desktop"
+    },
+    {
+      "type": "range",
+      "id": "description_size_tablet",
+      "min": 0.9,
+      "max": 2.5,
+      "step": 0.1,
+      "default": 1.4,
+      "unit": "rem",
+      "label": "Description font size - Tablet"
+    },
+    {
+      "type": "range",
+      "id": "description_size_mobile",
+      "min": 0.8,
+      "max": 2.0,
+      "step": 0.1,
+      "default": 1.2,
+      "unit": "rem",
+      "label": "Description font size - Mobile"
+    },
+    {
+      "type": "color",
+      "id": "description_color",
+      "default": "#666666",
+      "label": "Description color"
+    },
+    {
+      "type": "header",
+      "content": "Button Styling"
+    },
+    {
+      "type": "range",
+      "id": "button_text_size",
+      "min": 1.0,
+      "max": 2.5,
+      "step": 0.1,
+      "default": 1.4,
+      "unit": "rem",
+      "label": "Button text size"
+    },
+    {
+      "type": "color",
+      "id": "button_bg_color",
+      "default": "#000000",
+      "label": "Button background color"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "default": "#ffffff",
+      "label": "Button text color"
+    },
+    {
+      "type": "range",
+      "id": "button_border_radius",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "default": 4,
+      "unit": "px",
+      "label": "Button border radius"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "default": "Image banner",
+          "label": "Heading"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "default": "Give customers details about the banner image(s) or content on the template.",
+          "label": "Description"
+        },
+        {
+          "type": "select",
+          "id": "desktop_text_box_position",
+          "options": [
+            {
+              "value": "flex-start",
+              "label": "Top"
+            },
+            {
+              "value": "center",
+              "label": "Middle"
+            },
+            {
+              "value": "flex-end",
+              "label": "Bottom"
+            }
+          ],
+          "default": "center",
+          "label": "Desktop content position"
+        },
+        {
+          "type": "select",
+          "id": "color_scheme",
+          "options": [
+            {
+              "value": "accent-1",
+              "label": "Accent 1"
+            },
+            {
+              "value": "accent-2",
+              "label": "Accent 2"
+            },
+            {
+              "value": "background-1",
+              "label": "Background 1"
+            },
+            {
+              "value": "background-2",
+              "label": "Background 2"
+            },
+            {
+              "value": "inverse",
+              "label": "Inverse"
+            }
+          ],
+          "default": "background-1",
+          "label": "Color scheme"
+        },
+        {
+          "type": "text",
+          "id": "button_label_1",
+          "default": "Button label",
+          "label": "First button label"
+        },
+        {
+          "type": "url",
+          "id": "button_link_1",
+          "label": "First button link"
+        },
+        {
+          "type": "checkbox",
+          "id": "button_style_secondary_1",
+          "default": false,
+          "label": "Use outline button style for first button"
+        },
+        {
+          "type": "text",
+          "id": "button_label_2",
+          "label": "Second button label"
+        },
+        {
+          "type": "url",
+          "id": "button_link_2",
+          "label": "Second button link"
+        },
+        {
+          "type": "checkbox",
+          "id": "button_style_secondary_2",
+          "default": false,
+          "label": "Use outline button style for second button"
+        },
+        {
+          "type": "checkbox",
+          "id": "adapt_height",
+          "default": false,
+          "label": "Adapt to image height"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Image Banner Slider",
+      "blocks": [
+        {
+          "type": "slide"
+        },
+        {
+          "type": "slide"
+        },
+        {
+          "type": "slide"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
